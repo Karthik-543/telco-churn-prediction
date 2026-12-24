@@ -1,10 +1,12 @@
+from pathlib import Path
 import joblib
 import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Telco Churn Predictor", page_icon="📉", layout="centered")
 
-pipeline = joblib.load("C:/Users/karth_bet6yd4/Desktop/telco-churn-prediction/models/churn_pipeline.joblib")
+model_path = Path(__file__).resolve().parent.parent / "models" / "churn_pipeline.joblib"
+pipeline = joblib.load(model_path)
 
 st.title(" Telco Customer Churn Predictor")
 st.write("Enter customer details below to predict the probability of churn and get a retention recommendation.")
